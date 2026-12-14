@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-mode="story"] {
+  --font-instrument-serif: "Instrument Serif", Georgia, serif;
+  --font-inter-tight: "Inter Tight", system-ui, -apple-system, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-caveat: "Caveat", cursive;
+  --bg-canvas: #0d111a;
+  --bg-surface: #161e2f;
+  --bg-surface-hover: #242f49;
+  --border-hairline: rgba(56, 67, 88, 0.38);
+  --text-primary: #f5efe6;
+  --text-muted: #9ba8bf;
+  --accent-primary: #b51a2b;
+  --accent-deep: #541a2e;
+  --accent-highlight: #ffa586;
+  --glow-rgb: 181, 26, 43;
+  --highlight-rgb: 255, 165, 134;
+}
+
+[data-mode="builder"] {
+  --bg-canvas: #0b0720;
+  --bg-surface: #1b0f3b;
+  --bg-surface-hover: #25134d;
+  --border-hairline: rgba(157, 113, 232, 0.28);
+  --text-primary: #f2e9ff;
+  --text-muted: #b5a7d6;
+  --accent-primary: #6a2fc8;
+  --accent-deep: #25134d;
+  --accent-highlight: #d1b8ff;
+  --glow-rgb: 106, 47, 200;
+  --highlight-rgb: 209, 184, 255;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease;
+}
+
+/* Faint architectural vertical gridlines inspired by editorial engineering layouts */
+.architectural-grid {
+  background-image: linear-gradient(
+    to right,
+    var(--border-hairline) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+/* Hollow stroked display text from editorial references */
+.text-stroke-editorial {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--accent-highlight);
+}
+
+/* Subtle editorial scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-surface-hover);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
