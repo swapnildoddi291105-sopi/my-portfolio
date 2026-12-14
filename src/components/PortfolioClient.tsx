@@ -11,12 +11,24 @@ import { SkillsAndCredentials } from "@/components/SkillsAndCredentials";
 import { ContactFooter } from "@/components/ContactFooter";
 
 export function PortfolioClient() {
-  const [introOpen, setIntroOpen] = useState(false);
+  const [introOpen, setIntroOpen] = useState(true);
   const [mode, setMode] = useState<"story" | "builder">("story");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-mode", mode);
   }, [mode]);
+
+  useEffect(() => {
+    document.body.style.overflow = introOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [introOpen]);
+
+  const handleDismissIntro = () => {
+    setIntroOpen(false);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
 
   const handleToggleMode = () => {
     setMode((prev) => (prev === "story" ? "builder" : "story"));
@@ -24,7 +36,7 @@ export function PortfolioClient() {
 
   return (
     <SmoothScrollProvider>
-      <IntroCurtain open={introOpen} onDismiss={() => setIntroOpen(false)} />
+      <IntroCurtain open={introOpen} onDismiss={handleDismissIntro} />
 
       <div className="relative min-h-screen bg-canvas text-ink">
         {/* Faint architectural vertical gridlines across the viewport */}
